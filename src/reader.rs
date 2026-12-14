@@ -198,6 +198,7 @@ impl Reader {
         }
     }
 
+    #[allow(deprecated)] // Keep fetch_update for Rust versions predating try_update.
     fn reserve(&self, len: usize) -> io::Result<usize> {
         self.cursor
             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |position| {
